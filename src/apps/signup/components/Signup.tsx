@@ -1,10 +1,47 @@
+import {isEmail, isNotEmpty, isEqualToOtherValue, hasMinLength} from '../utils/validation.ts';
 import classes from '../styles/Signup.module.scss';
 
 export default function Signup() {
 
   function signupAction(formData: FormData) {
-    const enteredEmail = formData.get('email');
-    console.log(enteredEmail);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+    const confirmPassword = formData.get('confirm-password') as string;
+    const firstName = formData.get('first-name') as string;
+    const lastName = formData.get('last-name') as string;
+    const role = formData.get('role') as string;
+    const terms = formData.get('terms');
+    const acquisitionChannel = formData.getAll('acquisition');
+
+    const errors: string[] = [];
+
+    if (!isEmail(email)) {
+      errors.push('Invalid email address');
+    }
+
+    if (!isNotEmpty(password) || !hasMinLength(password, 6)) {
+      errors.push('Password must be at least 6 characters long');
+    }
+
+    if (!isEqualToOtherValue(password, confirmPassword)) {
+      errors.push('Confirm password must match');
+    }
+
+    if (!isNotEmpty(firstName) || !isNotEmpty(lastName)) {
+      errors.push('Must provide first name and last name');
+    }
+
+    if (!isNotEmpty(role)) {
+      errors.push('Please select a role');
+    }
+
+    if (!terms) {
+      errors.push('You must agree to the terms and the conditions')
+    }
+
+    if (acquisitionChannel.length === 0) {
+      errors.push('Please select at least one acquisition channel');
+    }
   }
 
   return (
