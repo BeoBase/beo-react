@@ -1,8 +1,16 @@
 import classes from '../styles/Signup.module.scss';
 
 export default function Signup() {
+
+  function signupAction(formData: FormData) {
+    const enteredEmail = formData.get('email');
+    console.log(enteredEmail);
+  }
+
   return (
-    <form className={classes.form}>
+    // form can use onSubmit (old) or action (new React 19)
+    // React 19 action can quickly attach the FormData to the function
+    <form className={classes.form} action={signupAction}>
       <h2>Welcome on board!</h2>
       <p>We just need a little bit of data from you to get you started 🚀</p>
 
